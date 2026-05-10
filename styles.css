@@ -1,0 +1,12 @@
+#include <iostream>
+#include <cstdlib>
+
+using namespace std;
+
+int main() {
+    cout << "Abriendo mensaje para mamá..." << endl;
+
+    system("start index.html");
+
+    return 0;
+}

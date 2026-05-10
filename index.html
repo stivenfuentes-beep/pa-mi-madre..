@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Mi Madre 💖</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ffe4e1);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .card {
+        position: relative;
+        width: 80%;
+        max-width: 700px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+        animation: aparecer 2s ease;
+      }
+
+      h1 {
+        color: #ff1493;
+        font-size: 3rem;
+        margin-bottom: 20px;
+        animation: latido 1.5s infinite;
+      }
+
+      p {
+        color: white;
+        font-size: 1.4rem;
+        line-height: 1.8;
+        text-shadow: 1px 1px 3px black;
+      }
+
+      .teamo {
+        font-size: 2rem;
+        color: #ff0066;
+        margin-top: 20px;
+        animation: caer 4s linear infinite;
+      }
+
+      @keyframes latido {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes caer {
+        0% {
+          transform: translateY(-10px);
+        }
+        50% {
+          transform: translateY(10px);
+        }
+        100% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .flower {
+        position: absolute;
+        top: -50px;
+        font-size: 35px;
+        animation: floresCaen linear infinite;
+      }
+
+      @keyframes floresCaen {
+        0% {
+          transform: translateY(-100px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>💖 Para Mi Mamá 💖</h1>
+
+      <p>
+        Mamá, gracias por estar siempre conmigo, por tus abrazos, tus consejos y
+        tu amor infinito. 🌸 Eres la persona más importante de mi vida y cada
+        día agradezco por tener una madre tan hermosa y especial.
+      </p>
+
+      <p>
+        Nunca olvides que eres mi fuerza, mi inspiración y mi mayor bendición.
+        💕
+      </p>
+
+      <div class="teamo">TE AMO MUCHO MAMÁ 🌷💖</div>
+    </div>
+
+    <script>
+      function crearFlor() {
+        const flor = document.createElement("div");
+        flor.classList.add("flower");
+
+        const flores = ["🌸", "🌷", "🌹", "💖", "🌺"];
+        flor.innerHTML = flores[Math.floor(Math.random() * flores.length)];
+
+        flor.style.left = Math.random() * window.innerWidth + "px";
+        flor.style.animationDuration = 3 + Math.random() * 5 + "s";
+
+        document.body.appendChild(flor);
+
+        setTimeout(() => {
+          flor.remove();
+        }, 8000);
+      }
+
+      setInterval(crearFlor, 300);
+    </script>
+  </body>
+</html>
